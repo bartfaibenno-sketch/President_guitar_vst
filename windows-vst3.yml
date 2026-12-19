@@ -1,0 +1,27 @@
+name: Build Windows VST3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload VST3 bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: PRESIDENT-Modern-Metal-Suite-Windows-VST3
+          path: build/PresidentModernMetalSuite_artefacts/Release/VST3/
+          if-no-files-found: error
+          retention-days: 30
